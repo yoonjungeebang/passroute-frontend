@@ -17,5 +17,12 @@ node_modules
 .DS_Store
 *.tsbuildinfo
 
-.claude/CLAUDE.md
 /docs
+
+# Claude Code 개인 설정 (공유용 .claude/는 커밋한다)
+CLAUDE.local.md
+.claude/*
+!.claude/CLAUDE.md
+!.claude/settings.json
+!.claude/hooks/
+!.claude/agents/
