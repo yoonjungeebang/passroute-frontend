@@ -1,8 +1,7 @@
 name: Deploy to Vercel
 
+# 수동 실행 전용 (Actions 탭 > Run workflow).
 on:
-  push:
-    tags: ['v*']
   workflow_dispatch:
     inputs:
       version:
@@ -20,15 +19,9 @@ jobs:
       - name: Resolve version
         id: v
         env:
-          EVENT_NAME: ${{ github.event_name }}
-          REF_NAME: ${{ github.ref_name }}
           INPUT_VERSION: ${{ inputs.version }}
         run: |
-          if [ "$EVENT_NAME" = "push" ]; then
-            VERSION="${REF_NAME#v}"
-          else
-            VERSION="${INPUT_VERSION#v}"
-          fi
+          VERSION="${INPUT_VERSION#v}"
 
           TAG="v${VERSION}"
 
