@@ -1,5 +1,15 @@
+import { dirname } from "node:path"
+import { fileURLToPath } from "node:url"
+
+// 상위 폴더에 다른 lockfile이 있으면 Next가 그 폴더를 루트로 잡으므로 이 레포로 고정한다.
+const projectRoot = dirname(fileURLToPath(import.meta.url))
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  outputFileTracingRoot: projectRoot,
+  turbopack: {
+    root: projectRoot,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },
