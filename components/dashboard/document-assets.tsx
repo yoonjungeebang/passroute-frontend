@@ -54,6 +54,7 @@ export function DocumentAssets() {
   const [files, setFiles] = useState<DocumentItem[]>([])
   const [loading, setLoading] = useState(true)
   const [uploading, setUploading] = useState(false)
+  const [deleteFailed, setDeleteFailed] = useState(false)
 
   useEffect(() => {
     fetchFiles()
@@ -85,7 +86,7 @@ export function DocumentAssets() {
       await deleteDocument(documentId)
       setFiles(prev => prev.filter(f => f.id !== documentId))
     } catch {
-      // 실패
+      setDeleteFailed(true)
     }
   }
 
@@ -254,6 +255,18 @@ export function DocumentAssets() {
             </div>
           )}
         </div>
+
+        <AlertDialog open={deleteFailed} onOpenChange={setDeleteFailed}>
+          <AlertDialogContent className="border-border bg-card">
+            <AlertDialogHeader>
+              <AlertDialogTitle>파일을 삭제하지 못했습니다</AlertDialogTitle>
+              <AlertDialogDescription>파일이 목록에 그대로 남아 있습니다. 잠시 후 다시 시도해 주세요.</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogAction>확인</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       </CardContent>
     </Card>
   )
